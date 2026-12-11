@@ -74,8 +74,8 @@ h1 em{color:var(--oro);font-weight:600}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--oro-l),var(--oro) 55%,#D0A444);color:var(--noche-p);font-weight:800;font-size:1.06rem;box-shadow:0 12px 30px -8px rgba(231,194,104,.6);transition:transform .12s}
 .cta:active{transform:scale(.97)}.cta:disabled{background:#4A4F76;color:#B9B6CE;box-shadow:none}
 .cta.ancho{width:100%}
-.hero .cta{margin-top:20px}
-.abajo{flex:none;padding:16px 18px 42px}
+.hero .cta{margin-top:16px}
+.hero .fila{margin-top:20px;max-width:360px;background:rgba(18,26,69,.92)}
 .fila{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--linea);border-radius:18px;background:var(--panel);text-align:left}
 .fila:active{background:#1A2459}
 .fila svg{flex:none;width:26px;height:26px;color:var(--oro)}
@@ -101,6 +101,7 @@ h1 em{color:var(--oro);font-weight:600}
 .punto b{display:grid;place-items:center;width:10px;height:10px;border-radius:50%;background:var(--crema);color:var(--noche);font:800 0/1 Manrope,sans-serif;box-shadow:0 0 0 2px var(--oro-p),0 2px 8px rgba(0,0,0,.6)}
 .z1 .punto b{width:22px;height:22px;font-size:12px}
 .punto.hito b{width:32px;height:32px;background:linear-gradient(180deg,#A3284A,var(--granate));color:#fff;font-size:14px;box-shadow:0 0 0 3px var(--oro),0 4px 14px rgba(0,0,0,.7)}
+.punto.cita{visibility:hidden}.z1 .punto.cita{visibility:visible}.punto.cita b{background:var(--oro);color:var(--noche-p)}
 .punto.sel b{background:var(--oro);color:var(--noche-p)}.punto.sel{z-index:999!important}
 .leaflet-tooltip.rot{background:rgba(6,10,32,.92);border:1px solid var(--oro);color:var(--crema);font:700 13px/1.3 Manrope,sans-serif;border-radius:10px;padding:5px 10px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .leaflet-tooltip.rot::before{display:none}
@@ -199,7 +200,7 @@ input[type=text]::placeholder{color:#9A97B5}
 @keyframes chispa{from{transform:translate(-50%,-50%)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.2);opacity:0}}
 .tostada{position:absolute;left:50%;bottom:calc(var(--tab) + var(--sb) + 26px);transform:translateX(-50%);z-index:20;padding:11px 20px;border-radius:999px;background:var(--crema);color:var(--noche);font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .3s;opacity:0;pointer-events:none}.tostada.si{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-@media (max-height:700px){.hero{padding-top:calc(var(--sa) + 18px);padding-bottom:140px}.hero .palacio{height:130px}.sello{width:60px;height:60px}.sello img{width:40px;height:40px}.eyebrow{margin-top:10px}}
+@media (max-height:700px){.hero{padding-top:calc(var(--sa) + 18px);padding-bottom:64px}.hero h1{font-size:1.75rem}.hero .fila{margin-top:14px;padding:10px 16px}.hero .palacio{height:130px}.sello{width:60px;height:60px}.sello img{width:40px;height:40px}.eyebrow{margin-top:10px}}
 </style>
 </head>
 <body data-p="inicio">
@@ -240,19 +241,17 @@ input[type=text]::placeholder{color:#9A97B5}
       <p class="eyebrow">Cabalgata<br>Gran Visir y Esperanza</p>
       <h1>Una noche de magia, <em>guardada para siempre</em></h1>
       <p class="sub">Esta noche el Gran Visir y Aladdín llenan El Puerto de ilusión, ¡y nosotros también estaremos!</p>
-      <button class="cta" type="button" data-elegir>Compartir mis recuerdos</button>
-    </div>
-    <div class="abajo">
       <button class="fila" id="filamapa" type="button" data-ir="mapa">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
-        <span><b id="filab">Salida a las 18:30</b><small id="filas">Plaza de la Noria · Ver el recorrido</small></span>
+        <span><b id="filab">Quedamos a las 18:00</b><small id="filas">Domino's Pizza · Salida 18:30</small></span>
         <svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </button>
+      <button class="cta" type="button" data-elegir>Compartir mis recuerdos</button>
     </div>
   </section>
 
   <section class="vista" id="mapa" aria-label="Recorrido">
-    <header class="barra"><div><h2>Recorrido</h2><small>Salida 18:30 · Plaza de la Noria</small></div>
+    <header class="barra"><div><h2>Recorrido</h2><small>Quedamos 18:00 · Domino's Pizza</small></div>
       <a class="mini" id="llegar" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Cómo llegar</a></header>
     <div class="guia" id="guia" hidden><span><b id="guiat">Compartir mi ubicación</b><small id="guias">Las familias verán por dónde vais</small></span><input id="vivo" type="checkbox" role="switch" aria-labelledby="guiat"></div>
     <div class="lienzo">
@@ -357,13 +356,14 @@ let tTostada;
 function tostada(t){ $('tostada').textContent = t; $('tostada').classList.add('si'); clearTimeout(tTostada); tTostada = setTimeout(()=>$('tostada').classList.remove('si'), 2600); }
 /* ---- recorrido ---- */
 const RUTA = [[36.59375,-6.23602],[36.59378,-6.23599],[36.59381,-6.23594],[36.59383,-6.23589],[36.59383,-6.23583],[36.59382,-6.23578],[36.59394,-6.23567],[36.59415,-6.23553],[36.59427,-6.23543],[36.59458,-6.23511],[36.5952,-6.23449],[36.59528,-6.23441],[36.5955,-6.23419],[36.59568,-6.23402],[36.59576,-6.23395],[36.59585,-6.23386],[36.59622,-6.23351],[36.5962,-6.23348],[36.59618,-6.23346],[36.59593,-6.23307],[36.59572,-6.23273],[36.59629,-6.23204],[36.59688,-6.23136],[36.59727,-6.23183],[36.59769,-6.2313],[36.59839,-6.23045],[36.59902,-6.22958],[36.59947,-6.22897],[36.5997,-6.22865],[36.59999,-6.22829],[36.60006,-6.2282],[36.60036,-6.22773],[36.60052,-6.22744],[36.60067,-6.22713],[36.6007,-6.22701],[36.60071,-6.22697],[36.60077,-6.22676],[36.60076,-6.22675],[36.60053,-6.2265],[36.59993,-6.22591],[36.60001,-6.22584],[36.60029,-6.22555],[36.5999,-6.22499],[36.59987,-6.22495],[36.59983,-6.22488],[36.5998,-6.22491],[36.59936,-6.22532],[36.59926,-6.22543],[36.59923,-6.22546],[36.59867,-6.22595],[36.59802,-6.22647]];
-const PARADAS = [['Plaza de la Noria',36.59373,-6.23588,'Salida 18:30'],['Avenida del Ejército',36.595,-6.23469],['Plaza de Toros',36.59629,-6.23204],['Los Moros',36.59688,-6.23136],['Santa Lucía',36.59839,-6.23045],['Plaza de España',36.59947,-6.22897],['Vicario',36.60036,-6.22773],['Ganado',36.60053,-6.2265],['Nevería',36.59998,-6.22587],['Plaza Peral',36.60015,-6.22535],['Larga',36.59885,-6.2258],['Palacios',36.59802,-6.22647,'Final']];
+// [nombre, lat, lon, rótulo, punto de encuentro]
+const PARADAS = [["Domino's Pizza",36.59352,-6.2355,'Quedamos 18:00',true],['Plaza de la Noria',36.59373,-6.23588,'Salida 18:30'],['Avenida del Ejército',36.595,-6.23469],['Plaza de Toros',36.59629,-6.23204],['Los Moros',36.59688,-6.23136],['Santa Lucía',36.59839,-6.23045],['Plaza de España',36.59947,-6.22897],['Vicario',36.60036,-6.22773],['Ganado',36.60053,-6.2265],['Nevería',36.59998,-6.22587],['Plaza Peral',36.60015,-6.22535],['Larga',36.59885,-6.2258],['Palacios',36.59802,-6.22647,'Final']];
 let plano, marcas = [], yo;
-const google = p => 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+p[1]+','+p[2];
-$('llegar').href = google(PARADAS[0]);
+$('llegar').href = 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent("Domino's Pizza, Avenida de la Constitución 32, El Puerto de Santa María");
+const num = (p,i) => p[4] ? '★' : i, fijo = p => p[3] && !p[4];
 PARADAS.forEach((p,i) => {
   const li = document.createElement('li'); if (p[3]) li.className = 'hito';
-  li.innerHTML = `<button type="button" aria-pressed="false"><i>${i+1}</i><span>${p[0]}${p[3]?`<small>${p[3]}</small>`:''}</span></button>`;
+  li.innerHTML = `<button type="button" aria-pressed="false"><i>${num(p,i)}</i><span>${p[0]}${p[3]?`<small>${p[3]}</small>`:''}</span></button>`;
   li.firstChild.onclick = () => { toque(); elegirParada(i); };
   $('paradas').append(li);
 });
@@ -371,7 +371,7 @@ function verTodo(animar){ plano.fitBounds(L.latLngBounds(RUTA), {padding:[30,30]
 function elegirParada(i){
   document.querySelectorAll('#paradas button').forEach((b,n) => { b.setAttribute('aria-pressed', n===i); if (n===i) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); });
   if (!plano) return;
-  marcas.forEach((m,n) => { m.getElement()?.classList.toggle('sel', n===i); n===i ? m.openTooltip() : PARADAS[n][3] || m.closeTooltip(); });
+  marcas.forEach((m,n) => { m.getElement()?.classList.toggle('sel', n===i); n===i ? m.openTooltip() : fijo(PARADAS[n]) || m.closeTooltip(); });
   plano.flyTo([PARADAS[i][1],PARADAS[i][2]], 17, {duration:.8});
 }
 // Plano propio (calles, casas y río sacados de OpenStreetMap): no depende de ningún servicio de mapas.
@@ -404,14 +404,14 @@ function abrirMapa(){
   const linea = (color,ancho,op,clase) => L.polyline(RUTA, {color, weight:ancho, opacity:op, lineCap:'round', lineJoin:'round', className:clase||'', interactive:false, smoothFactor:.5}).addTo(plano);
   linea('#E7C268',18,.22); linea('#060A20',9,.9); linea('#E7C268',6,1); linea('#7A1830',4,1,'marcha');
   marcas = PARADAS.map((p,i) => {
-    const t = p[3] ? 32 : 22;
-    return L.marker([p[1],p[2]], {icon:L.divIcon({className:'punto'+(p[3]?' hito':''), html:`<b>${i+1}</b>`, iconSize:[t,t]}), zIndexOffset:p[3]?500:0, alt:p[0], title:p[0]})
-      .addTo(plano).bindTooltip(p[0]+(p[3]?' · '+p[3]:''), {className:'rot', direction:i===0?'right':i===11?'bottom':'top', offset:i===0?[t/2+2,0]:i===11?[0,t/2+2]:[0,-t/2-2], permanent:!!p[3]}).on('click', () => elegirParada(i));
+    const t = fijo(p) ? 32 : 22;
+    return L.marker([p[1],p[2]], {icon:L.divIcon({className:'punto'+(p[4]?' cita':p[3]?' hito':''), html:`<b>${num(p,i)}</b>`, iconSize:[t,t]}), zIndexOffset:fijo(p)?500:p[4]?600:0, alt:p[0], title:p[0]})
+      .addTo(plano).bindTooltip(p[0]+(p[3]?' · '+p[3]:''), {className:'rot', direction:i===1?'right':i===12||p[4]?'bottom':'top', offset:i===1?[t/2+2,0]:i===12||p[4]?[0,t/2+2]:[0,-t/2-2], permanent:!!fijo(p)}).on('click', () => elegirParada(i));
   });
   pintarNos();
   setTimeout(() => { plano.invalidateSize(); verTodo(); }, 320);
 }
-$('todo').onclick = () => { document.querySelectorAll('#paradas button').forEach(b => b.setAttribute('aria-pressed', false)); marcas.forEach((m,n) => { m.getElement()?.classList.remove('sel'); PARADAS[n][3] || m.closeTooltip(); }); plano && verTodo(true); };
+$('todo').onclick = () => { document.querySelectorAll('#paradas button').forEach(b => b.setAttribute('aria-pressed', false)); marcas.forEach((m,n) => { m.getElement()?.classList.remove('sel'); fijo(PARADAS[n]) || m.closeTooltip(); }); plano && verTodo(true); };
 $('donde').onclick = () => {
   if (!plano || !navigator.geolocation) return tostada('Tu móvil no da la ubicación');
   tostada('Buscando dónde estás…');
@@ -430,8 +430,8 @@ const haceTxt = s => s < 60 ? 'ahora mismo' : `hace ${Math.round(s/60)} min`;
 function pintarNos(){
   const u = nos && nos.hace + (Date.now()-nosVista)/1000 < 900 ? nos : null;
   $('directo').hidden = !u; $('directo').classList.toggle('viejo', !!u && u.hace > 120);
-  $('filab').textContent = u ? 'Estamos en directo' : 'Salida a las 18:30';
-  $('filas').textContent = u ? 'Mira por dónde vamos' : 'Plaza de la Noria · Ver el recorrido';
+  $('filab').textContent = u ? 'Estamos en directo' : 'Quedamos a las 18:00';
+  $('filas').textContent = u ? 'Mira por dónde vamos' : "Domino's Pizza · Salida 18:30";
   $('filamapa').classList.toggle('vivo', !!u);
   if (u) $('directot').textContent = 'Estamos aquí · ' + (cerca([u.lat,u.lon]) ? '' : `a ${Math.round(km([u.lat,u.lon]))} km · `) + haceTxt(u.hace + (Date.now()-nosVista)/1000);
   if (!plano) return;
