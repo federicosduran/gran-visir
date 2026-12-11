@@ -321,7 +321,8 @@ input[type=text]::placeholder{color:#9A97B5}
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxLkZusD-n7HN9xznru5AhnRA9FbyzLfzC_UxMpUGaWtHBLGiuJ2WtrgzxEMCWjmb5G/exec';
 const EVENTO = 'gv26';
 const MB = 1048576;
-const TROZO = 2.5 * MB;        // múltiplo de 256 KB: lo exige Drive; pequeño para aguantar mala cobertura
+const TROZO_MIN = 1.25 * MB, TROZO_MAX = 10 * MB;   // múltiplos de 256 KB: lo exige Drive
+let tramoActual = 2.5 * MB;    // crece con buena conexión y encoge con mala
 const ENTERO = 3 * MB;         // hasta aquí viaja de una vez
 const TOPE = 1024 * MB;
 const TOPE_SIN_TROZOS = 35 * MB; // si el receptor aún es el antiguo
@@ -488,10 +489,10 @@ let items = [], enviando = false;
 let aTrozos = null;    // ¿el receptor admite vídeos grandes? null = aún no se sabe
 async function consultar(){
   try { const j = await (await fetch(ENDPOINT)).json(); aTrozos = !!j.videos || j.v >= 3; leerNos(j); } catch(e) {}
-  if (aTrozos !== null) $('limite').textContent = aTrozos ? 'De hasta 1 GB cada uno' : 'De hasta 35 MB cada uno';
+  if (aTrozos !== null) $('limite').textContent = receptorV >= 4 ? 'Elige todos los que quieras' : aTrozos ? 'De hasta 1 GB cada uno' : 'De hasta 35 MB cada uno';
   items.forEach(marcar); pintarEstado();
 }
-const tope = () => aTrozos === false ? TOPE_SIN_TROZOS : TOPE;
+const tope = () => aTrozos === false ? TOPE_SIN_TROZOS : receptorV >= 4 ? Infinity : TOPE;
 const cabe = it => it.file.size > 0 && it.file.size <= tope();
 const pendientes = () => items.filter(it => it.estado !== 'ok' && cabe(it));
 const plural = (n,a,b) => `${n} ${n===1?a:b}`;
@@ -598,16 +599,22 @@ async function subirATrozos(it){
   for (;;){
     try {
       if (!it.uri){ it.uri = (await insistir(() => post({...ficha(it), accion:'iniciar', size:it.file.size}))).uri; it.enviado = 0; }
-      const fin = Math.min(it.enviado + TROZO, it.file.size);
-      const data = await toB64(it.file.slice(it.enviado, fin));
+      let fin = Math.min(it.enviado + tramoActual, it.file.size), t0 = Date.now();
+      let data = await toB64(it.file.slice(it.enviado, fin));
       let j, n = 0;
       for (;;){
-        try { j = await medir(it, fin - it.enviado, () => post({accion:'trozo', uri:it.uri, inicio:it.enviado, total:it.file.size, data})); break; }
+        t0 = Date.now();
+        try { j = await medir(it, fin - it.enviado, () => post({accion:'trozo', uri:it.uri, inicio:it.enviado, total:it.file.size, data}));
+          const ms = Date.now() - t0;
+          if (ms < 12000 && fin - it.enviado === tramoActual) tramoActual = Math.min(TROZO_MAX, tramoActual*2); else if (ms > 45000) tramoActual = Math.max(TROZO_MIN, tramoActual/2);
+          break; }
         catch(e){
           if (e.caducada || n >= PAUSAS.length) throw e;
           await pausa(n++);
           // ¿Llegó el trozo aunque se perdiera la respuesta? Se le pregunta a Drive.
           try { const s = await post({accion:'estado', uri:it.uri, total:it.file.size}); if (s.fin || s.siguiente !== it.enviado){ j = s; break; } } catch(e2){ if (e2.caducada) throw e2; }
+          tramoActual = Math.max(TROZO_MIN, tramoActual/2);
+          fin = Math.min(it.enviado + tramoActual, it.file.size); data = await toB64(it.file.slice(it.enviado, fin));
         }
       }
       if (j.fin) return;
