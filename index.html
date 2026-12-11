@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1233">
+<title>Vuestros vídeos de la Cabalgata del Gran Visir · Asociación Beatriz Pastor</title>
+<meta name="description" content="Comparte tus vídeos y fotos de la Cabalgata del Gran Visir con la Asociación Beatriz Pastor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://federicosduran.github.io/gran-visir/">
+<meta property="og:title" content="Una noche de magia, guardada para siempre">
+<meta property="og:description" content="Comparte tus vídeos y fotos de la Cabalgata del Gran Visir · Asociación Beatriz Pastor">
+<meta property="og:image" content="https://federicosduran.github.io/gran-visir/og-gv26.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo-abanico.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500..800&family=Playfair+Display:ital,wght@0,600..800;1,500..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root{--noche:#0B1233;--noche-p:#060A20;--noche-c:#1B2760;--oro:#E7C268;--oro-p:#B98A2E;--crema:#FFF6E2;--papel:#FFFBF1;--tinta:#1D1733;--tinta-s:#544C6B;--granate:#7A1830;--granate-p:#560E20;--verde:#0E4F3C;--verde-p:#093629;--borde:#8C8069;--mal:#A3231F}
+  *{box-sizing:border-box}
+  html{background:var(--noche-p)}
+  body{margin:0;background:var(--noche-p);color:var(--crema);font-family:Manrope,system-ui,sans-serif;font-size:1.05rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+
+  /* ---- portada: noche, faroles y palacio ---- */
+  .hero{position:relative;overflow:hidden;text-align:center;padding:34px 22px 235px;background:radial-gradient(90% 70% at 50% 105%,rgba(231,170,72,.55),rgba(120,60,70,.28) 42%,transparent 72%),linear-gradient(180deg,var(--noche-p),var(--noche) 35%,var(--noche-c))}
+  .estrellas{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 24% 42%,#ffe9b8,transparent),radial-gradient(1.8px 1.8px at 37% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 30%,#fff,transparent),radial-gradient(1.6px 1.6px at 66% 16%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 78% 38%,#fff,transparent),radial-gradient(1.8px 1.8px at 88% 14%,#fff,transparent),radial-gradient(1.2px 1.2px at 94% 48%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 6% 52%,#fff,transparent)}
+  .farol,.palacio,symbol{overflow:visible}
+  .farol{position:absolute;top:0;width:74px;pointer-events:none;transform-origin:50% 0}
+  .f1{left:max(2%,calc(50% - 520px))}.f2{left:max(13%,calc(50% - 420px));width:50px}
+  .f3{right:max(2%,calc(50% - 520px))}.f4{right:max(13%,calc(50% - 420px));width:50px}
+  @media (prefers-reduced-motion:no-preference){.farol{animation:mecer 6s ease-in-out infinite alternate}.f2,.f3{animation-delay:-3s;animation-duration:7.5s}@keyframes mecer{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}}
+  .palacio{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:max(100%,1000px);height:200px;display:block;pointer-events:none}
+  .hero>.in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+  .sello{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--crema);box-shadow:0 0 0 2px var(--noche),0 0 0 4px var(--oro),0 0 34px rgba(231,194,104,.5)}
+  .sello img{width:50px;height:50px}
+  .eyebrow{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.78rem,2.6vw,1rem);line-height:1.6;color:var(--oro);margin:20px 0 0}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(2rem,8.2vw,4rem);line-height:1.1;margin:.28em 0 .35em;color:var(--crema);text-wrap:balance;text-shadow:0 2px 24px rgba(6,10,32,.7)}
+  h1 em{color:var(--oro);font-weight:600}
+  .hero p.sub{max-width:34em;margin:0 auto;font-size:1.1rem}
+  .ir{display:inline-block;margin-top:22px;padding:15px 28px;border-radius:999px;background:linear-gradient(180deg,#F3D78C,var(--oro) 55%,#D0A444);color:var(--noche-p);font-weight:800;text-decoration:none;box-shadow:0 10px 30px -8px rgba(231,194,104,.6)}
+  .ir:hover{filter:brightness(1.06)}
+  a:focus-visible,button:focus-visible,input:focus-visible,.pick:focus-within{outline:3px solid var(--oro);outline-offset:3px}
+
+  main{position:relative;max-width:700px;margin:0 auto;padding:8px 18px 64px}
+  .intro{padding:0 4px}
+  .intro p{margin:0 0 1em}
+  .intro strong{color:var(--oro)}
+  .firma{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--oro);font-size:1.2rem;text-align:right}
+
+  /* ---- tarjeta de subida ---- */
+  .card{position:relative;background:var(--papel);color:var(--tinta);border-radius:20px;padding:30px 22px 26px;margin-top:26px;scroll-margin-top:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
+  .card::before{content:"";position:absolute;inset:7px;border:1px solid var(--oro-p);border-radius:14px;pointer-events:none}
+  .card>*{position:relative}
+  h2{text-wrap:balance;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;margin:0;text-align:center;color:var(--granate)}
+  .card .bajada{margin:6px 0 0;text-align:center;color:var(--tinta-s)}
+  .campo{display:block;font-weight:700;font-size:.95rem;margin:20px 0 6px}
+  .campo span{font-weight:400;color:var(--tinta-s)}
+  input[type=text]{width:100%;padding:13px 14px;border:1px solid var(--borde);border-radius:10px;font:inherit;background:#fff;color:var(--tinta)}
+  .picks{display:grid;gap:12px;margin-top:20px}
+  @media (min-width:560px){.picks{grid-template-columns:1.35fr 1fr}}
+  .pick{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 14px;border-radius:14px;cursor:pointer;font-weight:800;font-size:1.15rem;line-height:1.3;color:var(--crema);min-height:132px}
+  .pick svg{width:42px;height:42px;margin-bottom:8px}
+  .pick small{font-weight:500;font-size:.86rem;margin-top:4px}
+  .pick.v{background:linear-gradient(180deg,#8E2039,var(--granate) 55%,var(--granate-p));box-shadow:0 12px 26px -12px rgba(86,14,32,.9)}
+  .pick.f{background:linear-gradient(180deg,#14654D,var(--verde) 55%,var(--verde-p));box-shadow:0 12px 26px -12px rgba(9,54,41,.9)}
+  .pick:hover{filter:brightness(1.1)}
+  .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+  #lista{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+  #lista li{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--noche);border:1px solid var(--borde)}
+  #lista img,#lista video{width:100%;height:100%;object-fit:cover;display:block}
+  #lista .x{position:absolute;top:4px;right:4px;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(6,10,32,.85);color:#fff;font:700 1rem/34px Manrope,sans-serif;cursor:pointer}
+  .tag{position:absolute;left:0;right:0;bottom:0;padding:4px 6px;font-size:.75rem;font-weight:700;line-height:1.3;background:rgba(6,10,32,.85);color:#fff;text-align:center}
+  .tag.err{background:var(--mal)}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.55)}
+  .bar i{display:block;height:100%;width:0;background:var(--oro);transition:width .35s}
+  .con-bar .tag{bottom:7px}
+  li.done::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:#fff;background:rgba(14,79,60,.68)}
+  li.fail{outline:3px solid var(--mal)}
+  .nota{font-size:.92rem;color:var(--tinta-s);margin:10px 0 0}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;line-height:1.5;margin-top:20px;cursor:pointer}
+  .check input{margin-top:2px;width:24px;height:24px;flex:none;accent-color:var(--granate)}
+  #enviar{width:100%;margin-top:20px;padding:17px;border:0;border-radius:12px;background:linear-gradient(180deg,#F3D78C,var(--oro) 55%,#D0A444);color:var(--noche-p);font:800 1.1rem/1.3 Manrope,sans-serif;cursor:pointer}
+  #enviar:disabled{background:#E3DCCB;color:#6A6274;cursor:default}
+  .total{height:10px;border-radius:5px;background:#E9DDBF;overflow:hidden;margin-top:16px;display:none}
+  .total i{display:block;height:100%;width:0;background:var(--granate);transition:width .35s}
+  .aviso{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--granate);color:var(--crema);font-weight:700;text-align:center;font-size:.98rem}
+  #msg{text-align:center;margin-top:14px;font-weight:700}
+  #msg .ok{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.35;color:var(--verde)}
+  #msg .err{color:var(--mal)}
+  #msg small{display:block;font-weight:400;color:var(--tinta-s);margin-top:6px;font-size:.92rem}
+  footer{text-align:center;font-size:.9rem;color:#D8CFB9;margin-top:34px}
+  footer a{color:var(--oro)}
+  @media (max-width:640px){.farol{width:46px}.f1{left:-6px}.f3{right:-6px}.f2,.f4{display:none}.hero{padding:26px 20px 190px}.palacio{height:165px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="luz"><stop offset="0" stop-color="#FFE7A6"/><stop offset=".45" stop-color="#F0B24E" stop-opacity=".55"/><stop offset="1" stop-color="#F0B24E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cristal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0BF"/><stop offset=".6" stop-color="#F3B653"/><stop offset="1" stop-color="#C9752E"/></linearGradient>
+    <symbol id="farol" viewBox="0 0 80 230">
+      <circle cx="40" cy="158" r="62" fill="url(#luz)" opacity=".75"/>
+      <path d="M40 0V92" stroke="#B98A2E" stroke-width="1.6"/>
+      <circle cx="40" cy="96" r="5" fill="none" stroke="#E7C268" stroke-width="2"/>
+      <path d="M40 101c-5 12-19 15-21 28h42c-2-13-16-16-21-28z" fill="#B98A2E"/>
+      <path d="M19 129h42l7 28-13 32H25l-13-32z" fill="url(#cristal)"/>
+      <path d="M19 129h42l7 28-13 32H25l-13-32zM12 157h56M33 129l-5 28 5 32M47 129l5 28-5 32" fill="none" stroke="#8A5F1C" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M25 189h30l-6 9H31z" fill="#B98A2E"/><path d="M40 198v16" stroke="#E7C268" stroke-width="2"/><circle cx="40" cy="217" r="3.4" fill="#E7C268"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="estrellas" aria-hidden="true"></div>
+  <svg class="farol f1" viewBox="0 0 80 230" aria-hidden="true"><use href="#farol"/></svg>
+  <svg class="farol f2" viewBox="0 0 80 230" aria-hidden="true"><use href="#farol"/></svg>
+  <svg class="farol f3" viewBox="0 0 80 230" aria-hidden="true"><use href="#farol"/></svg>
+  <svg class="farol f4" viewBox="0 0 80 230" aria-hidden="true"><use href="#farol"/></svg>
+  <div class="in">
+    <span class="sello"><img src="logo-abanico.svg" alt="Asociación Beatriz Pastor"></span>
+    <p class="eyebrow">Cabalgata Gran Visir y Esperanza<br>11 de diciembre de 2026</p>
+    <h1>Una noche de magia,<br><em>guardada para siempre</em></h1>
+    <p class="sub">Esta noche el Gran Visir y Aladdín llenan El Puerto de ilusión, ¡y nosotros también estaremos!</p>
+    <a class="ir" href="#subir">Compartir mis recuerdos</a>
+  </div>
+  <svg class="palacio" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#131D4C" d="M-600 138h2200v63h-2200zM-599.0 127h14v12h-14zM-573.0 127h14v12h-14zM-547.0 127h14v12h-14zM-521.0 127h14v12h-14zM-495.0 127h14v12h-14zM-469.0 127h14v12h-14zM-443.0 127h14v12h-14zM-417.0 127h14v12h-14zM-391.0 127h14v12h-14zM-365.0 127h14v12h-14zM-339.0 127h14v12h-14zM-313.0 127h14v12h-14zM-287.0 127h14v12h-14zM-261.0 127h14v12h-14zM-235.0 127h14v12h-14zM-209.0 127h14v12h-14zM-183.0 127h14v12h-14zM-157.0 127h14v12h-14zM-131.0 127h14v12h-14zM-105.0 127h14v12h-14zM-79.0 127h14v12h-14zM-53.0 127h14v12h-14zM-27.0 127h14v12h-14zM-1.0 127h14v12h-14zM25.0 127h14v12h-14zM51.0 127h14v12h-14zM77.0 127h14v12h-14zM103.0 127h14v12h-14zM129.0 127h14v12h-14zM155.0 127h14v12h-14zM181.0 127h14v12h-14zM207.0 127h14v12h-14zM233.0 127h14v12h-14zM259.0 127h14v12h-14zM285.0 127h14v12h-14zM311.0 127h14v12h-14zM337.0 127h14v12h-14zM363.0 127h14v12h-14zM389.0 127h14v12h-14zM415.0 127h14v12h-14zM441.0 127h14v12h-14zM467.0 127h14v12h-14zM493.0 127h14v12h-14zM519.0 127h14v12h-14zM545.0 127h14v12h-14zM571.0 127h14v12h-14zM597.0 127h14v12h-14zM623.0 127h14v12h-14zM649.0 127h14v12h-14zM675.0 127h14v12h-14zM701.0 127h14v12h-14zM727.0 127h14v12h-14zM753.0 127h14v12h-14zM779.0 127h14v12h-14zM805.0 127h14v12h-14zM831.0 127h14v12h-14zM857.0 127h14v12h-14zM883.0 127h14v12h-14zM909.0 127h14v12h-14zM935.0 127h14v12h-14zM961.0 127h14v12h-14zM987.0 127h14v12h-14zM1013.0 127h14v12h-14zM1039.0 127h14v12h-14zM1065.0 127h14v12h-14zM1091.0 127h14v12h-14zM1117.0 127h14v12h-14zM1143.0 127h14v12h-14zM1169.0 127h14v12h-14zM1195.0 127h14v12h-14zM1221.0 127h14v12h-14zM1247.0 127h14v12h-14zM1273.0 127h14v12h-14zM1299.0 127h14v12h-14zM1325.0 127h14v12h-14zM1351.0 127h14v12h-14zM1377.0 127h14v12h-14zM1403.0 127h14v12h-14zM1429.0 127h14v12h-14zM1455.0 127h14v12h-14zM1481.0 127h14v12h-14zM1507.0 127h14v12h-14zM1533.0 127h14v12h-14zM1559.0 127h14v12h-14zM1585.0 127h14v12h-14zM276 112h68v89h-68zM276 113c-12-30 19-42 34-58c15 16 46 28 34 58zM656 112h68v89h-68zM656 113c-12-30 19-42 34-58c15 16 46 28 34 58zM450 84h100v117h-100zM450 85c-12-30 28-42 50-74c22 32 62 44 50 74zM-74 112h68v89h-68zM-74 113c-12-30 19-42 34-58c15 16 46 28 34 58zM1006 112h68v89h-68zM1006 113c-12-30 19-42 34-58c15 16 46 28 34 58z"/>
+    <g fill="#060A20"><path d="M-600 164h2200v37h-2200zM-599.0 153h14v12h-14zM-573.0 153h14v12h-14zM-547.0 153h14v12h-14zM-521.0 153h14v12h-14zM-495.0 153h14v12h-14zM-469.0 153h14v12h-14zM-443.0 153h14v12h-14zM-417.0 153h14v12h-14zM-391.0 153h14v12h-14zM-365.0 153h14v12h-14zM-339.0 153h14v12h-14zM-313.0 153h14v12h-14zM-287.0 153h14v12h-14zM-261.0 153h14v12h-14zM-235.0 153h14v12h-14zM-209.0 153h14v12h-14zM-183.0 153h14v12h-14zM-157.0 153h14v12h-14zM-131.0 153h14v12h-14zM-105.0 153h14v12h-14zM-79.0 153h14v12h-14zM-53.0 153h14v12h-14zM-27.0 153h14v12h-14zM-1.0 153h14v12h-14zM25.0 153h14v12h-14zM51.0 153h14v12h-14zM77.0 153h14v12h-14zM103.0 153h14v12h-14zM129.0 153h14v12h-14zM155.0 153h14v12h-14zM181.0 153h14v12h-14zM207.0 153h14v12h-14zM233.0 153h14v12h-14zM259.0 153h14v12h-14zM285.0 153h14v12h-14zM311.0 153h14v12h-14zM337.0 153h14v12h-14zM363.0 153h14v12h-14zM389.0 153h14v12h-14zM415.0 153h14v12h-14zM441.0 153h14v12h-14zM467.0 153h14v12h-14zM493.0 153h14v12h-14zM519.0 153h14v12h-14zM545.0 153h14v12h-14zM571.0 153h14v12h-14zM597.0 153h14v12h-14zM623.0 153h14v12h-14zM649.0 153h14v12h-14zM675.0 153h14v12h-14zM701.0 153h14v12h-14zM727.0 153h14v12h-14zM753.0 153h14v12h-14zM779.0 153h14v12h-14zM805.0 153h14v12h-14zM831.0 153h14v12h-14zM857.0 153h14v12h-14zM883.0 153h14v12h-14zM909.0 153h14v12h-14zM935.0 153h14v12h-14zM961.0 153h14v12h-14zM987.0 153h14v12h-14zM1013.0 153h14v12h-14zM1039.0 153h14v12h-14zM1065.0 153h14v12h-14zM1091.0 153h14v12h-14zM1117.0 153h14v12h-14zM1143.0 153h14v12h-14zM1169.0 153h14v12h-14zM1195.0 153h14v12h-14zM1221.0 153h14v12h-14zM1247.0 153h14v12h-14zM1273.0 153h14v12h-14zM1299.0 153h14v12h-14zM1325.0 153h14v12h-14zM1351.0 153h14v12h-14zM1377.0 153h14v12h-14zM1403.0 153h14v12h-14zM1429.0 153h14v12h-14zM1455.0 153h14v12h-14zM1481.0 153h14v12h-14zM1507.0 153h14v12h-14zM1533.0 153h14v12h-14zM1559.0 153h14v12h-14zM1585.0 153h14v12h-14zM448.0 104h104v97h-104zM441.0 104h118v20h-118zM441.0 93h14v12h-14zM467.0 93h14v12h-14zM493.0 93h14v12h-14zM519.0 93h14v12h-14zM545.0 93h14v12h-14zM184.0 124h62v77h-62zM177.0 124h76v20h-76zM182.0 113h14v12h-14zM208.0 113h14v12h-14zM234.0 113h14v12h-14zM754.0 124h62v77h-62zM747.0 124h76v20h-76zM752.0 113h14v12h-14zM778.0 113h14v12h-14zM804.0 113h14v12h-14zM-141.0 124h62v77h-62zM-148.0 124h76v20h-76zM-143.0 113h14v12h-14zM-117.0 113h14v12h-14zM-91.0 113h14v12h-14zM1079.0 124h62v77h-62zM1072.0 124h76v20h-76zM1077.0 113h14v12h-14zM1103.0 113h14v12h-14zM1129.0 113h14v12h-14z"/>
+      <path d="M60 200c6-50 4-76-4-106 10 30 14 58 12 106z"/><path d="M56 96c-16-16-34-14-44 0 14-4 26-3 40 4-18-2-30 6-34 22 10-12 22-18 38-20-8 10-10 22-4 36 2-14 6-24 12-34 8 10 14 20 14 34 8-16 4-28-6-38 14 2 24 8 32 20 0-18-10-26-28-26 14-6 26-6 38 0-10-16-28-18-46-2-2-12 4-20 14-26-16-2-26 6-26 30z"/>
+      <path d="M938 200c-6-44-4-66 4-92-10 26-14 50-12 92z"/><path d="M942 110c16-16 34-14 44 0-14-4-26-3-40 4 18-2 30 6 34 22-10-12-22-18-38-20 8 10 10 22 4 36-2-14-6-24-12-34-8 10-14 20-14 34-8-16-4-28 6-38-14 2-24 8-32 20 0-18 10-26 28-26-14-6-26-6-38 0 10-16 28-18 46-2 2-12-4-20-14-26 16-2 26 6 26 30z"/>
+    </g>
+    <path fill="#F2BE62" d="M482.0 201v-37.0a18.0 18.0 0 0 1 36 0v37.0zM468.5 136v-12.5a5.5 5.5 0 0 1 11 0v12.5zM494.5 136v-12.5a5.5 5.5 0 0 1 11 0v12.5zM520.5 136v-12.5a5.5 5.5 0 0 1 11 0v12.5zM208.5 160v-13.5a6.5 6.5 0 0 1 13 0v13.5zM778.5 160v-13.5a6.5 6.5 0 0 1 13 0v13.5zM-116.5 160v-13.5a6.5 6.5 0 0 1 13 0v13.5zM1103.5 160v-13.5a6.5 6.5 0 0 1 13 0v13.5zM295.5 190v-9.5a4.5 4.5 0 0 1 9 0v9.5zM345.5 190v-9.5a4.5 4.5 0 0 1 9 0v9.5zM395.5 190v-9.5a4.5 4.5 0 0 1 9 0v9.5zM595.5 190v-9.5a4.5 4.5 0 0 1 9 0v9.5zM645.5 190v-9.5a4.5 4.5 0 0 1 9 0v9.5zM695.5 190v-9.5a4.5 4.5 0 0 1 9 0v9.5z"/>
+  </svg>
+</header>
+
+<main>
+  <div class="intro">
+    <p>Compartid vuestros vídeos y fotos y crearemos <strong>un recuerdo para toda la familia de la asociación</strong>.</p>
+    <p class="firma">Con cariño, Beatriz y la Asociación</p>
+  </div>
+
+  <section class="card" id="subir" aria-labelledby="tit">
+    <h2 id="tit">Comparte tus vídeos y fotos</h2>
+    <p class="bajada">Puedes elegir varios a la vez y volver a subir más después.</p>
+
+    <label class="campo" for="nombre">Tu nombre <span>(opcional, para saber quién lo manda)</span></label>
+    <input id="nombre" type="text" maxlength="40" autocomplete="name" placeholder="Ej.: familia García">
+
+    <div class="picks">
+      <label class="pick v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5.5" width="14" height="13" rx="2.5"/><path d="m16 11 6-3.5v9L16 13"/></svg>Elegir vídeos<small>De hasta 1 GB cada uno</small>
+        <input id="videos" type="file" accept="video/*" multiple aria-label="Elegir vídeos"></label>
+      <label class="pick f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>Elegir fotos<small>Todas las que quieras</small>
+        <input id="fotos" type="file" accept="image/*" multiple aria-label="Elegir fotos"></label>
+    </div>
+
+    <ul id="lista" aria-label="Archivos elegidos"></ul>
+    <p class="nota" id="resumen"></p>
+
+
+    <label class="check"><input id="acepto" type="checkbox">
+      <span>Soy madre, padre, tutor o autor de estas imágenes y las comparto con la Asociación Beatriz Pastor. Se usarán únicamente para el vídeo recuerdo y respetando la autorización de imagen de cada familia.</span></label>
+    <button id="enviar" type="button" disabled>Enviar</button>
+    <p class="aviso" id="aviso">No cierres esta página ni apagues la pantalla hasta que termine.</p>
+    <div class="total" id="total"><i></i></div>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <p class="nota" style="text-align:center">Todo llega a una carpeta privada de la asociación. No se publica en esta página.</p>
+  </section>
+
+  <footer>Página de la Asociación Beatriz Pastor para sus familias<br><a href="https://asociacionbeatrizpastor.com/">asociacionbeatrizpastor.com</a></footer>
+</main>
+
+<script>
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxyLfrRA2fGxizJ8WOz2tRRBuuxkAxrekongRkB9iafkplnECoe-nSyk5WDIMARjItpBw/exec';
+const EVENTO = 'gv26';
+const MB = 1048576;
+const TROZO = 5 * MB;          // múltiplo de 256 KB: lo exige Drive
+const ENTERO = 8 * MB;         // hasta aquí viaja de una vez
+const TOPE = 1024 * MB;
+const TOPE_SIN_TROZOS = 35 * MB; // si el receptor aún es el antiguo
+const $ = id => document.getElementById(id);
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const txtMB = n => n >= 1024*MB ? (n/1024/MB).toFixed(1).replace('.',',')+' GB' : n >= 10*MB ? Math.round(n/MB)+' MB' : Math.max(.1,n/MB).toFixed(1).replace('.',',')+' MB';
+
+let items = [];        // {file, url, video, tipo, estado, enviado, uri, el}
+let enviando = false;
+let aTrozos = null;    // ¿el receptor admite vídeos grandes? null = aún no se sabe
+
+async function consultar(){
+  try { const j = await (await fetch(ENDPOINT)).json(); aTrozos = !!j.videos; } catch(e) {}
+  items.forEach(marcar); pintarEstado();
+}
+let consulta = consultar();
+
+const tope = () => aTrozos === false ? TOPE_SIN_TROZOS : TOPE;
+const cabe = it => it.file.size > 0 && it.file.size <= tope();
+const pendientes = () => items.filter(it => it.estado !== 'ok' && cabe(it));
+
+function pintarEstado(){
+  const p = pendientes();
+  $('enviar').disabled = enviando || !p.length || !$('acepto').checked;
+  $('enviar').textContent = enviando ? 'Enviando…' : !p.length ? 'Enviar' : `Enviar ${p.length} ${p.length===1?'archivo':'archivos'}`;
+  const v = p.filter(it=>it.video).length, f = p.length - v, trozos = [];
+  if (v) trozos.push(`${v} ${v===1?'vídeo':'vídeos'}`);
+  if (f) trozos.push(`${f} ${f===1?'foto':'fotos'}`);
+  $('resumen').textContent = p.length ? `${trozos.join(' y ')} · ${txtMB(p.reduce((a,it)=>a+it.file.size,0))}` + ($('acepto').checked ? '' : ' · Marca la casilla de abajo para poder enviar') : '';
+}
+
+/* ---- elegir archivos ---- */
+const EXT = {mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime','3gp':'video/3gpp',webm:'video/webm',mkv:'video/x-matroska',avi:'video/x-msvideo',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif'};
+function tipoDe(f){
+  if (/^(image|video)\//.test(f.type)) return f.type;
+  return EXT[(f.name.split('.').pop()||'').toLowerCase()] || null;
+}
+function etiqueta(it, txt, err){
+  it.el.querySelector('.tag')?.remove();
+  if (!txt) return;
+  const s = document.createElement('span'); s.className = 'tag' + (err?' err':''); s.textContent = txt; it.el.appendChild(s);
+}
+function marcar(it){
+  if (it.estado !== 'pendiente') return;
+  const mal = !cabe(it);
+  it.el.classList.toggle('fail', mal);
+  etiqueta(it, mal ? 'Demasiado grande' : it.video ? 'Vídeo · '+txtMB(it.file.size) : '', mal);
+}
+function anadir(e){
+  for (const f of e.target.files){
+    const tipo = tipoDe(f);
+    if (!tipo || items.some(it => it.file.name===f.name && it.file.size===f.size)) continue;
+    const it = {file:f, tipo, video:tipo.startsWith('video/'), url:URL.createObjectURL(f), estado:'pendiente', enviado:0, uri:null};
+    const li = document.createElement('li'), m = document.createElement(it.video?'video':'img');
+    if (it.video){ m.muted = true; m.playsInline = true; m.preload = 'metadata'; m.src = it.url+'#t=0.1'; } else { m.alt = ''; m.src = it.url; }
+    const x = document.createElement('button'); x.className='x'; x.type='button'; x.textContent='✕'; x.setAttribute('aria-label','Quitar '+f.name);
+    x.onclick = () => { if (enviando) return; URL.revokeObjectURL(it.url); items = items.filter(o=>o!==it); li.remove(); pintarEstado(); };
+    li.append(m, x); it.el = li; $('lista').appendChild(li);
+    items.push(it); marcar(it);
+  }
+  e.target.value = ''; $('msg').textContent = ''; pintarEstado();
+}
+$('videos').onchange = anadir; $('fotos').onchange = anadir; $('acepto').onchange = pintarEstado;
+
+/* ---- hablar con el receptor ---- */
+const toB64 = b => new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>rej(new Error('No se pudo leer el archivo'));r.readAsDataURL(b);});
+async function post(cuerpo){
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), 180000);
+  try {
+    // text/plain: así el navegador no pide permiso previo (OPTIONS), que Google no contesta.
+    const r = await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(cuerpo),signal:c.signal});
+    const j = await r.json();
+    if (!j.ok){ const e = new Error(j.error||'Error'); e.caducada = !!j.caducada; throw e; }
+    return j;
+  } finally { clearTimeout(t); }
+}
+const PAUSAS = [1500, 4000, 8000, 15000, 30000];
+async function pausa(n){
+  if (!navigator.onLine) await Promise.race([new Promise(r=>addEventListener('online',r,{once:true})), espera(120000)]);
+  await espera(PAUSAS[n]);
+}
+async function insistir(fn){
+  for (let n = 0;; n++){ try { return await fn(); } catch(e){ if (e.caducada || n >= PAUSAS.length) throw e; await pausa(n); } }
+}
+
+/* ---- barras de avance ---- */
+let cola = [], velocidad = 0.8 * MB / 1000;   // bytes por ms, se corrige con cada envío
+function dibujar(){
+  let suma = 0, total = 0;
+  for (const it of cola){
+    let e = it.enviado;
+    if (it.desde) e = Math.min(it.enviado + it.tramo*.93, it.enviado + (Date.now()-it.desde)*velocidad);
+    if (it.estado === 'ok') e = it.file.size;
+    const pct = Math.min(100, 100*e/it.file.size);
+    if (it.estado === 'subiendo'){
+      const b = it.el.querySelector('.bar i'); if (b) b.style.width = pct+'%';
+      if (it.video) etiqueta(it, 'Subiendo · '+Math.floor(pct)+' %');
+    }
+    suma += e; total += it.file.size;
+  }
+  if (total) $('total').firstElementChild.style.width = (100*suma/total)+'%';
+  const listos = cola.filter(it=>it.estado==='ok').length;
+  $('msg').textContent = `Enviados ${listos} de ${cola.length} · ${total?Math.floor(100*suma/total):0} %`;
+}
+async function medir(it, tramo, fn){
+  it.tramo = tramo; it.desde = Date.now();
+  try { const r = await fn(); velocidad = .5*velocidad + .5*tramo/Math.max(300, Date.now()-it.desde); return r; }
+  finally { it.desde = 0; }
+}
+
+/* ---- subir ---- */
+const ficha = it => ({evento:EVENTO, nombre:$('nombre').value.trim(), name:it.file.name, type:it.tipo});
+async function subirEntero(it){
+  const data = await toB64(it.file);
+  await insistir(() => medir(it, it.file.size, () => post({...ficha(it), data})));
+}
+async function subirATrozos(it){
+  let atascos = 0, reinicios = 0;
+  for (;;){
+    try {
+      if (!it.uri){ it.uri = (await insistir(() => post({...ficha(it), accion:'iniciar', size:it.file.size}))).uri; it.enviado = 0; }
+      const fin = Math.min(it.enviado + TROZO, it.file.size);
+      const data = await toB64(it.file.slice(it.enviado, fin));
+      let j, n = 0;
+      for (;;){
+        try { j = await medir(it, fin - it.enviado, () => post({accion:'trozo', uri:it.uri, inicio:it.enviado, total:it.file.size, data})); break; }
+        catch(e){
+          if (e.caducada || n >= PAUSAS.length) throw e;
+          await pausa(n++);
+          // ¿Llegó el trozo aunque se perdiera la respuesta? Se le pregunta a Drive.
+          try { const s = await post({accion:'estado', uri:it.uri, total:it.file.size}); if (s.fin || s.siguiente !== it.enviado){ j = s; break; } } catch(e2){ if (e2.caducada) throw e2; }
+        }
+      }
+      if (j.fin) return;
+      if (j.siguiente <= it.enviado && ++atascos > 5) throw new Error('La subida no avanza');
+      it.enviado = j.siguiente;
+    } catch(e){
+      if (e.caducada && reinicios++ < 1){ it.uri = null; continue; }
+      if (e.caducada) it.uri = null;
+      throw e;
+    }
+  }
+}
+async function subir(it){
+  it.estado = 'subiendo'; it.el.classList.remove('fail'); it.el.classList.add('con-bar');
+  it.el.querySelector('.bar')?.remove(); it.el.insertAdjacentHTML('beforeend','<div class="bar"><i></i></div>');
+  try {
+    await (it.file.size > ENTERO && aTrozos !== false ? subirATrozos(it) : subirEntero(it));
+    it.estado = 'ok'; it.el.classList.add('done'); it.el.querySelector('.x')?.remove(); etiqueta(it,'');
+  } catch(e){
+    console.error(e); it.estado = 'pendiente'; it.el.classList.add('fail'); etiqueta(it, 'No se envió', true);
+  }
+  it.el.querySelector('.bar')?.remove(); it.el.classList.remove('con-bar');
+}
+
+let bloqueo = null;   // mantiene la pantalla encendida mientras sube
+async function pantalla(si){ try { if (si) bloqueo = await navigator.wakeLock.request('screen'); else { await bloqueo?.release(); bloqueo = null; } } catch(e) {} }
+document.addEventListener('visibilitychange', () => { if (enviando && document.visibilityState==='visible') pantalla(true); });
+
+$('enviar').onclick = async () => {
+  enviando = true; pintarEstado();
+  $('videos').disabled = $('fotos').disabled = true;
+  $('aviso').style.display = $('total').style.display = 'block';
+  $('msg').textContent = 'Conectando…';
+  pantalla(true);
+  await consulta;
+  if (aTrozos === null) await (consulta = consultar());
+  cola = pendientes();
+  const reloj = setInterval(dibujar, 300);
+  // Primero las fotos, de dos en dos; luego los vídeos, de uno en uno.
+  const fotos = cola.filter(it=>!it.video), videos = cola.filter(it=>it.video);
+  const obrero = async lista => { for (let it; (it = lista.shift()); ) await subir(it); };
+  await Promise.all([obrero(fotos), obrero(fotos)]);
+  await obrero(videos);
+  clearInterval(reloj); dibujar(); pantalla(false);
+  enviando = false; $('videos').disabled = $('fotos').disabled = false;
+  $('aviso').style.display = $('total').style.display = 'none';
+  const ok = cola.filter(it=>it.estado==='ok').length, n = cola.length;
+  pintarEstado();
+  $('msg').innerHTML = n && ok === n
+    ? '<span class="ok">Gracias de corazón. Vuestros recuerdos ya forman parte de los nuestros.</span><small>Puedes subir más cuando quieras.</small>'
+    : `<span class="err">Se han enviado ${ok} de ${n}. Pulsa «Enviar» otra vez para mandar los marcados en rojo.</span>`;
+};
+addEventListener('beforeunload', e => { if (enviando){ e.preventDefault(); e.returnValue=''; } });
+</script>
+</body>
+</html>
