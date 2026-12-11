@@ -397,7 +397,7 @@ async function dibujarPlano(){
 function abrirMapa(){
   if (!window.L){ if (document.readyState !== 'complete') addEventListener('load', abrirMapa, {once:true}); return; }
   if (plano){ plano.invalidateSize(); return; }
-  plano = L.map('plano', {zoomControl:false, zoomSnap:.25, minZoom:13, maxZoom:19, maxBounds:[[36.57,-6.27],[36.625,-6.19]]});
+  plano = L.map('plano', {zoomControl:false, zoomSnap:.25, minZoom:10, maxZoom:19, maxBounds:[[36.4,-6.7],[36.85,-5.9]]});
   plano.attributionControl.setPrefix(false);
   verTodo();
   dibujarPlano();
@@ -418,12 +418,14 @@ $('donde').onclick = () => {
   navigator.geolocation.getCurrentPosition(g => {
     const q = [g.coords.latitude, g.coords.longitude];
     if (yo) yo.setLatLng(q); else yo = L.marker(q, {icon:L.divIcon({className:'yo',iconSize:[20,20]}), zIndexOffset:900}).addTo(plano);
-    if (plano.options.maxBounds.contains(q)) plano.flyTo(q, 17, {duration:.8}); else tostada('Estás lejos del recorrido');
+    if (cerca(q)) plano.flyTo(q, 17, {duration:.8}); else tostada('Estás lejos del recorrido');
   }, () => tostada('Permite la ubicación para verte en el mapa'), {enableHighAccuracy:true, timeout:15000});
 };
 
 /* ---- ubicación en directo ---- */
 let nos = null, nosMarca = null, nosVista = 0, receptorV = 0;
+const cerca = q => q[0] > 36.57 && q[0] < 36.625 && q[1] > -6.27 && q[1] < -6.19;
+const km = q => Math.hypot((q[0]-36.597)*111.2, (q[1]+6.23)*89.3);
 const haceTxt = s => s < 60 ? 'ahora mismo' : `hace ${Math.round(s/60)} min`;
 function pintarNos(){
   const u = nos && nos.hace + (Date.now()-nosVista)/1000 < 900 ? nos : null;
@@ -431,7 +433,7 @@ function pintarNos(){
   $('filab').textContent = u ? 'Estamos en directo' : 'Salida a las 18:30';
   $('filas').textContent = u ? 'Mira por dónde vamos' : 'Plaza de la Noria · Ver el recorrido';
   $('filamapa').classList.toggle('vivo', !!u);
-  if (u) $('directot').textContent = 'Estamos aquí · ' + haceTxt(u.hace + (Date.now()-nosVista)/1000);
+  if (u) $('directot').textContent = 'Estamos aquí · ' + (cerca([u.lat,u.lon]) ? '' : `a ${Math.round(km([u.lat,u.lon]))} km · `) + haceTxt(u.hace + (Date.now()-nosVista)/1000);
   if (!plano) return;
   if (!u){ nosMarca?.remove(); nosMarca = null; return; }
   if (nosMarca) nosMarca.setLatLng([u.lat,u.lon]);
@@ -444,7 +446,7 @@ setInterval(() => {   // en el mapa, cada 25 s; en el resto, cada 100 s
   if (document.visibilityState !== 'visible' || enviando || receptorV < 3) return;
   if (document.body.dataset.p === 'mapa' || ++vueltas % 4 === 0) buscarnos();
 }, 25000);
-$('directo').onclick = () => { if (plano && nos) plano.flyTo([nos.lat,nos.lon], 17, {duration:.8}); };
+$('directo').onclick = () => { if (!plano || !nos) return; const q = [nos.lat,nos.lon]; if (cerca(q)) plano.flyTo(q, 17, {duration:.8}); else plano.flyToBounds(L.latLngBounds(RUTA).extend(q), {padding:[60,60], duration:.8}); };
 
 // Solo para quien guía: se entra una vez con el enlace personal (#guia=clave) y queda guardado en ese móvil.
 let clave = '';
