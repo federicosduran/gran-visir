@@ -57,8 +57,9 @@ body[data-p=inicio] #inicio,body[data-p=mapa] #mapa,body[data-p=album] #album{vi
 @keyframes latir{from{transform:scale(.8);opacity:0}60%{transform:scale(1.06);opacity:1}}
 
 /* inicio */
-#inicio{background:var(--noche-p)}
-.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100% - 124px);padding:calc(var(--sa) + 30px) 22px 172px;background:radial-gradient(100% 60% at 50% 104%,rgba(231,170,72,.6),rgba(120,60,70,.3) 45%,transparent 75%),linear-gradient(180deg,var(--noche-p),var(--noche) 35%,var(--noche-c))}
+#inicio{background:var(--noche-p);display:flex;flex-direction:column}
+.vista,.hueco,.hoja{scrollbar-width:thin;scrollbar-color:#3A468C transparent}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1 0 auto;padding:calc(var(--sa) + 30px) 22px 172px;background:radial-gradient(100% 60% at 50% 104%,rgba(231,170,72,.6),rgba(120,60,70,.3) 45%,transparent 75%),linear-gradient(180deg,var(--noche-p),var(--noche) 35%,var(--noche-c))}
 .hero>*{position:relative}
 .estrellas{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 24% 42%,#ffe9b8,transparent),radial-gradient(1.8px 1.8px at 37% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 30%,#fff,transparent),radial-gradient(1.6px 1.6px at 66% 16%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 78% 38%,#fff,transparent),radial-gradient(1.8px 1.8px at 88% 14%,#fff,transparent),radial-gradient(1.2px 1.2px at 94% 48%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 6% 52%,#fff,transparent)}
 .hero .estrellas{position:absolute}
@@ -74,7 +75,7 @@ h1 em{color:var(--oro);font-weight:600}
 .cta:active{transform:scale(.97)}.cta:disabled{background:#4A4F76;color:#B9B6CE;box-shadow:none}
 .cta.ancho{width:100%}
 .hero .cta{margin-top:20px}
-.abajo{padding:20px 18px 26px}
+.abajo{flex:none;padding:16px 18px 42px}
 .fila{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--linea);border-radius:18px;background:var(--panel);text-align:left}
 .fila:active{background:#1A2459}
 .fila svg{flex:none;width:26px;height:26px;color:var(--oro)}
@@ -247,15 +248,6 @@ input[type=text]::placeholder{color:#9A97B5}
         <span><b id="filab">Salida a las 18:30</b><small id="filas">Plaza de la Noria · Ver el recorrido</small></span>
         <svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </button>
-      <div class="carta">
-        <p>Compartid vuestros vídeos y fotos y crearemos <strong>un recuerdo para toda la familia de la asociación</strong>.</p>
-        <p class="firma">Con cariño, Beatriz y la Asociación</p>
-      </div>
-      <button class="fila" id="instalar" type="button" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>
-        <span><b>Poner en mi pantalla</b><small>Para tenerla a mano esta noche</small></span>
-      </button>
-      <p class="pie">Página de la Asociación Beatriz Pastor para sus familias<br><a href="https://asociacionbeatrizpastor.com/">asociacionbeatrizpastor.com</a></p>
     </div>
   </section>
 
@@ -326,11 +318,11 @@ input[type=text]::placeholder{color:#9A97B5}
 </dialog>
 
 <script>
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxyLfrRA2fGxizJ8WOz2tRRBuuxkAxrekongRkB9iafkplnECoe-nSyk5WDIMARjItpBw/exec';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxLkZusD-n7HN9xznru5AhnRA9FbyzLfzC_UxMpUGaWtHBLGiuJ2WtrgzxEMCWjmb5G/exec';
 const EVENTO = 'gv26';
 const MB = 1048576;
-const TROZO = 5 * MB;          // múltiplo de 256 KB: lo exige Drive
-const ENTERO = 8 * MB;         // hasta aquí viaja de una vez
+const TROZO = 2.5 * MB;        // múltiplo de 256 KB: lo exige Drive; pequeño para aguantar mala cobertura
+const ENTERO = 3 * MB;         // hasta aquí viaja de una vez
 const TOPE = 1024 * MB;
 const TOPE_SIN_TROZOS = 35 * MB; // si el receptor aún es el antiguo
 const $ = id => document.getElementById(id);
@@ -362,10 +354,6 @@ document.addEventListener('click', e => {
 });
 let tTostada;
 function tostada(t){ $('tostada').textContent = t; $('tostada').classList.add('si'); clearTimeout(tTostada); tTostada = setTimeout(()=>$('tostada').classList.remove('si'), 2600); }
-let instalacion;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalacion = e; $('instalar').hidden = false; });
-$('instalar').onclick = async () => { $('instalar').hidden = true; instalacion?.prompt(); };
-
 /* ---- recorrido ---- */
 const RUTA = [[36.59375,-6.23602],[36.59378,-6.23599],[36.59381,-6.23594],[36.59383,-6.23589],[36.59383,-6.23583],[36.59382,-6.23578],[36.59394,-6.23567],[36.59415,-6.23553],[36.59427,-6.23543],[36.59458,-6.23511],[36.5952,-6.23449],[36.59528,-6.23441],[36.5955,-6.23419],[36.59568,-6.23402],[36.59576,-6.23395],[36.59585,-6.23386],[36.59622,-6.23351],[36.5962,-6.23348],[36.59618,-6.23346],[36.59593,-6.23307],[36.59572,-6.23273],[36.59629,-6.23204],[36.59688,-6.23136],[36.59727,-6.23183],[36.59769,-6.2313],[36.59839,-6.23045],[36.59902,-6.22958],[36.59947,-6.22897],[36.5997,-6.22865],[36.59999,-6.22829],[36.60006,-6.2282],[36.60036,-6.22773],[36.60052,-6.22744],[36.60067,-6.22713],[36.6007,-6.22701],[36.60071,-6.22697],[36.60077,-6.22676],[36.60076,-6.22675],[36.60053,-6.2265],[36.59993,-6.22591],[36.60001,-6.22584],[36.60029,-6.22555],[36.5999,-6.22499],[36.59987,-6.22495],[36.59983,-6.22488],[36.5998,-6.22491],[36.59936,-6.22532],[36.59926,-6.22543],[36.59923,-6.22546],[36.59867,-6.22595],[36.59802,-6.22647]];
 const PARADAS = [['Plaza de la Noria',36.59373,-6.23588,'Salida 18:30'],['Avenida del Ejército',36.595,-6.23469],['Plaza de Toros',36.59629,-6.23204],['Los Moros',36.59688,-6.23136],['Santa Lucía',36.59839,-6.23045],['Plaza de España',36.59947,-6.22897],['Vicario',36.60036,-6.22773],['Ganado',36.60053,-6.2265],['Nevería',36.59998,-6.22587],['Plaza Peral',36.60015,-6.22535],['Larga',36.59885,-6.2258],['Palacios',36.59802,-6.22647,'Final']];
@@ -499,7 +487,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 let items = [], enviando = false;
 let aTrozos = null;    // ¿el receptor admite vídeos grandes? null = aún no se sabe
 async function consultar(){
-  try { const j = await (await fetch(ENDPOINT)).json(); aTrozos = !!j.videos; leerNos(j); } catch(e) {}
+  try { const j = await (await fetch(ENDPOINT)).json(); aTrozos = !!j.videos || j.v >= 3; leerNos(j); } catch(e) {}
   if (aTrozos !== null) $('limite').textContent = aTrozos ? 'De hasta 1 GB cada uno' : 'De hasta 35 MB cada uno';
   items.forEach(marcar); pintarEstado();
 }
