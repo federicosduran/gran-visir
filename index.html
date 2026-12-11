@@ -307,10 +307,11 @@ input[type=text]::placeholder{color:#9A97B5}
 
 <dialog class="hoja" id="confirmar" aria-labelledby="t2">
   <h2 id="t2">Casi listo</h2>
-  <label class="campo" for="nombre">Tu nombre <span>(opcional)</span></label>
-  <input id="nombre" type="text" maxlength="40" autocomplete="name" placeholder="Ej.: familia García">
+  <label class="campo" for="nombre">Tu nombre</label>
+  <input id="nombre" type="text" maxlength="40" required autocomplete="name" placeholder="Ej.: familia García">
   <label class="acepto"><input id="acepto" type="checkbox" role="switch"><span>Soy madre, padre, tutor o autor de estas imágenes y las comparto con la Asociación Beatriz Pastor. Se usarán únicamente para el vídeo recuerdo y respetando la autorización de imagen de cada familia.</span></label>
   <button class="cta ancho" id="enviar" type="button" disabled>Enviar</button>
+  <p class="nota" id="falta"></p>
   <p class="nota">Llegan a una carpeta privada de la asociación.</p>
   <button class="plano" type="button" data-cerrar>Cancelar</button>
 </dialog>
@@ -515,7 +516,9 @@ function pintarEstado(){
   $('grandes').hidden = !malos; $('grandes').textContent = malos ? `${plural(malos,'vídeo pesa','vídeos pesan')} demasiado (máximo ${txtMB(tope())})` : '';
   $('preparar').disabled = !p.length; $('preparar').textContent = p.length ? `Enviar ${plural(p.length,'recuerdo','recuerdos')}` : 'Enviar';
   $('globo').hidden = !items.length; $('globo').textContent = items.length;
-  $('enviar').disabled = enviando || !p.length || !$('acepto').checked;
+  const nombre = $('nombre').value.trim().length > 1, acepta = $('acepto').checked;
+  $('enviar').disabled = enviando || !p.length || !nombre || !acepta;
+  $('falta').textContent = nombre ? (acepta ? '' : 'Acepta la casilla para poder enviar') : 'Escribe tu nombre para poder enviar'; $('falta').hidden = nombre && acepta;
 }
 
 /* ---- elegir archivos ---- */
@@ -549,7 +552,7 @@ function anadir(e){
   e.target.value = ''; $('elegir').close(); pintarEstado();
   if (items.length) ir('album');
 }
-$('videos').onchange = anadir; $('fotos').onchange = anadir; $('acepto').onchange = pintarEstado;
+$('videos').onchange = anadir; $('fotos').onchange = anadir; $('acepto').onchange = pintarEstado; $('nombre').oninput = pintarEstado;
 try { $('nombre').value = localStorage.getItem('gv26-nombre') || ''; } catch(e) {}
 $('preparar').onclick = () => { toque(); abrir('confirmar'); };
 
@@ -644,7 +647,7 @@ $('envio').addEventListener('cancel', e => { if (enviando) e.preventDefault(); }
 $('envio').addEventListener('close', () => { if (enviando) abrir('envio'); });
 
 async function enviar(){
-  if (enviando) return;
+  if (enviando || $('nombre').value.trim().length < 2) return;
   enviando = true; toque();
   try { localStorage.setItem('gv26-nombre', $('nombre').value.trim()); } catch(e) {}
   $('confirmar').close(); $('envio').dataset.e = 'va'; $('ebot').hidden = true; abrir('envio');
