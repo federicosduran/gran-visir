@@ -118,6 +118,16 @@ h1 em{color:var(--oro);font-weight:600}
 .paradas .hito i{background:var(--granate);color:#fff}
 .paradas small{display:block;font-weight:500;font-size:.82rem;color:var(--suave)}.paradas [aria-pressed=true] small{color:inherit}
 
+.fila.vivo{border-color:var(--oro)}.fila.vivo b{color:var(--oro)}
+.nos{border-radius:50%;background:var(--crema);box-shadow:0 0 0 3px var(--oro),0 4px 16px rgba(0,0,0,.7);display:grid!important;place-items:center}
+.nos img{width:32px;height:32px}
+.nos::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px var(--oro)}
+@media (prefers-reduced-motion:no-preference){.nos::before{animation:onda 1.8s ease-out infinite}@keyframes onda{to{transform:scale(2.1);opacity:0}}}
+.directo{position:absolute;left:12px;top:12px;z-index:5;display:flex;align-items:center;gap:9px;min-height:44px;max-width:calc(100% - 84px);padding:6px 16px;border:1px solid var(--oro);border-radius:999px;background:rgba(11,18,51,.95);font-weight:700;font-size:.92rem;line-height:1.3;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.directo i{flex:none;width:11px;height:11px;border-radius:50%;background:#FF5D5D}.directo.viejo i{background:#9A97B5}
+.guia{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 18px;background:var(--panel);border-bottom:1px solid var(--linea)}
+.guia b{display:block;line-height:1.3}.guia small{display:block;color:var(--suave);font-size:.88rem;line-height:1.35}.guia.si{background:#15513F}.guia.si small{color:var(--crema)}
+
 /* álbum */
 #album{display:flex;flex-direction:column;overflow:hidden}
 .hueco{flex:1;min-height:0;overflow:hidden auto;padding:3px}
@@ -137,7 +147,7 @@ h1 em{color:var(--oro);font-weight:600}
 .mini{flex:none;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--oro);background:none;color:var(--oro);font-weight:700}
 
 /* barra de abajo */
-.tabs{position:absolute;left:0;right:0;bottom:0;z-index:10;height:calc(var(--tab) + var(--sb));padding-bottom:var(--sb);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(6,10,32,.97);border-top:1px solid var(--linea)}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:10;height:calc(var(--tab) + var(--sb));padding-bottom:var(--sb);display:grid;grid-template-columns:1fr 1fr 84px 2fr;background:rgba(6,10,32,.97);border-top:1px solid var(--linea)}
 .tabs button{position:relative;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.74rem;font-weight:600;color:#B7B3CE;white-space:nowrap}
 .tabs svg{width:25px;height:25px}
 .tabs [aria-current=page]{color:var(--oro)}
@@ -165,9 +175,10 @@ label.campo{display:block;font-weight:700;margin:0 0 6px}label.campo span{font-w
 input[type=text]{width:100%;min-height:52px;padding:0 15px;border:1px solid #6E76AC;border-radius:14px;background:var(--noche-p);font-size:1rem}
 input[type=text]::placeholder{color:#9A97B5}
 .acepto{display:flex;gap:14px;align-items:flex-start;margin:18px 0;font-size:.92rem;line-height:1.5;cursor:pointer}
-.acepto input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:32px;margin:2px 0 0;border-radius:16px;background:#4A4F76;position:relative;cursor:pointer;transition:background .2s}
-.acepto input::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
-.acepto input:checked{background:#2FA67D}.acepto input:checked::after{transform:translateX(20px)}
+.acepto input{margin:2px 0 0}
+.acepto input,.guia input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:32px;border-radius:16px;background:#4A4F76;position:relative;cursor:pointer;transition:background .2s}
+.guia input{margin:0}.acepto input::after,.guia input::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.acepto input:checked,.guia input:checked{background:#2FA67D}.acepto input:checked::after,.guia input:checked::after{transform:translateX(20px)}
 .nota{margin:12px 0 0;text-align:center;font-size:.86rem;color:var(--suave)}
 
 /* envío */
@@ -231,9 +242,9 @@ input[type=text]::placeholder{color:#9A97B5}
       <button class="cta" type="button" data-elegir>Compartir mis recuerdos</button>
     </div>
     <div class="abajo">
-      <button class="fila" type="button" data-ir="mapa">
+      <button class="fila" id="filamapa" type="button" data-ir="mapa">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
-        <span><b>Salida a las 18:30</b><small>Plaza de la Noria · Ver el recorrido</small></span>
+        <span><b id="filab">Salida a las 18:30</b><small id="filas">Plaza de la Noria · Ver el recorrido</small></span>
         <svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </button>
       <div class="carta">
@@ -251,7 +262,9 @@ input[type=text]::placeholder{color:#9A97B5}
   <section class="vista" id="mapa" aria-label="Recorrido">
     <header class="barra"><div><h2>Recorrido</h2><small>Salida 18:30 · Plaza de la Noria</small></div>
       <a class="mini" id="llegar" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Cómo llegar</a></header>
+    <div class="guia" id="guia" hidden><span><b id="guiat">Compartir mi ubicación</b><small id="guias">Las familias verán por dónde vais</small></span><input id="vivo" type="checkbox" role="switch" aria-labelledby="guiat"></div>
     <div class="lienzo">
+      <button class="directo" id="directo" type="button" hidden><i></i><span id="directot"></span></button>
       <div id="plano"></div>
       <div class="redondos">
         <button type="button" id="todo" aria-label="Ver todo el recorrido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -281,7 +294,6 @@ input[type=text]::placeholder{color:#9A97B5}
     <button type="button" data-ir="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 2.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z M9 4v13.5M15 6.5V20"/></svg>Recorrido</button>
     <button type="button" class="mas" data-elegir aria-label="Añadir vídeos y fotos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
     <button type="button" data-ir="album"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5 4 3.5 3-2.5 4 4"/></svg>Recuerdos<i class="globo" id="globo" hidden style="font-style:normal"></i></button>
-    <button type="button" id="invitar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-3.8L16 7M5 12v7.5h14V12"/></svg>Invitar</button>
   </nav>
   <div class="tostada" id="tostada" role="status"></div>
 </div>
@@ -330,7 +342,7 @@ function pintarVista(p){
   document.body.dataset.p = p;
   VISTAS.forEach(v => $(v).inert = v !== p);
   document.querySelectorAll('.tabs [data-ir]').forEach(b => b.dataset.ir === p ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
-  if (p === 'mapa') abrirMapa();
+  if (p === 'mapa'){ abrirMapa(); buscarnos(); }
 }
 function ir(p){
   if (p === document.body.dataset.p) return;
@@ -349,10 +361,6 @@ document.addEventListener('click', e => {
 });
 let tTostada;
 function tostada(t){ $('tostada').textContent = t; $('tostada').classList.add('si'); clearTimeout(tTostada); tTostada = setTimeout(()=>$('tostada').classList.remove('si'), 2600); }
-$('invitar').onclick = async () => {
-  const url = 'https://visir.asociacionbeatrizpastor.com/';
-  try { if (navigator.share) await navigator.share({title:'Cabalgata del Gran Visir', text:'Comparte aquí tus vídeos y fotos de esta noche', url}); else { await navigator.clipboard.writeText(url); tostada('Enlace copiado'); } } catch(e) {}
-};
 let instalacion;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalacion = e; $('instalar').hidden = false; });
 $('instalar').onclick = async () => { $('instalar').hidden = true; instalacion?.prompt(); };
@@ -410,6 +418,7 @@ function abrirMapa(){
     return L.marker([p[1],p[2]], {icon:L.divIcon({className:'punto'+(p[3]?' hito':''), html:`<b>${i+1}</b>`, iconSize:[t,t]}), zIndexOffset:p[3]?500:0, alt:p[0], title:p[0]})
       .addTo(plano).bindTooltip(p[0]+(p[3]?' · '+p[3]:''), {className:'rot', direction:i===0?'right':i===11?'bottom':'top', offset:i===0?[t/2+2,0]:i===11?[0,t/2+2]:[0,-t/2-2], permanent:!!p[3]}).on('click', () => elegirParada(i));
   });
+  pintarNos();
   setTimeout(() => { plano.invalidateSize(); verTodo(); }, 320);
 }
 $('todo').onclick = () => { document.querySelectorAll('#paradas button').forEach(b => b.setAttribute('aria-pressed', false)); marcas.forEach((m,n) => { m.getElement()?.classList.remove('sel'); PARADAS[n][3] || m.closeTooltip(); }); plano && verTodo(true); };
@@ -423,11 +432,73 @@ $('donde').onclick = () => {
   }, () => tostada('Permite la ubicación para verte en el mapa'), {enableHighAccuracy:true, timeout:15000});
 };
 
+/* ---- ubicación en directo ---- */
+let nos = null, nosMarca = null, nosVista = 0, receptorV = 0;
+const haceTxt = s => s < 60 ? 'ahora mismo' : `hace ${Math.round(s/60)} min`;
+function pintarNos(){
+  const u = nos && nos.hace + (Date.now()-nosVista)/1000 < 900 ? nos : null;
+  $('directo').hidden = !u; $('directo').classList.toggle('viejo', !!u && u.hace > 120);
+  $('filab').textContent = u ? 'Estamos en directo' : 'Salida a las 18:30';
+  $('filas').textContent = u ? 'Mira por dónde vamos' : 'Plaza de la Noria · Ver el recorrido';
+  $('filamapa').classList.toggle('vivo', !!u);
+  if (u) $('directot').textContent = 'Estamos aquí · ' + haceTxt(u.hace + (Date.now()-nosVista)/1000);
+  if (!plano) return;
+  if (!u){ nosMarca?.remove(); nosMarca = null; return; }
+  if (nosMarca) nosMarca.setLatLng([u.lat,u.lon]);
+  else nosMarca = L.marker([u.lat,u.lon], {icon:L.divIcon({className:'nos', html:'<img src="logo-abanico.svg" alt="">', iconSize:[46,46]}), zIndexOffset:1000, alt:'Estamos aquí', title:'Estamos aquí'}).addTo(plano);
+}
+function leerNos(j){ receptorV = j.v || 1; nos = j.ubicacion || null; nosVista = Date.now(); pintarNos(); }
+async function buscarnos(){ try { leerNos(await (await fetch(ENDPOINT,{cache:'no-store'})).json()); } catch(e) { pintarNos(); } }
+let vueltas = 0;
+setInterval(() => {   // en el mapa, cada 25 s; en el resto, cada 100 s
+  if (document.visibilityState !== 'visible' || enviando || receptorV < 3) return;
+  if (document.body.dataset.p === 'mapa' || ++vueltas % 4 === 0) buscarnos();
+}, 25000);
+$('directo').onclick = () => { if (plano && nos) plano.flyTo([nos.lat,nos.lon], 17, {duration:.8}); };
+
+// Solo para quien guía: se entra una vez con el enlace personal (#guia=clave) y queda guardado en ese móvil.
+let clave = '';
+try {
+  const m = /guia=([a-z0-9]+)/.exec(location.hash);
+  if (m) localStorage.setItem('gv26-guia', m[1]);
+  clave = localStorage.getItem('gv26-guia') || (m ? m[1] : '');
+} catch(e) {}
+$('guia').hidden = !clave;
+addEventListener('hashchange', () => { if (/guia=/.test(location.hash)) location.reload(); });
+let vigia = null, ultima = null, mandada = 0, mandando = false, luz = null;
+async function encender(si){ try { if (si) luz = await navigator.wakeLock.request('screen'); else { await luz?.release(); luz = null; } } catch(e) {} }
+async function mandar(fin){
+  if (mandando && !fin) return; mandando = true;
+  try {
+    const j = await (await fetch(ENDPOINT, {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({accion:'ubicar', evento:EVENTO, clave, fin:!!fin, lat:ultima?.latitude, lon:ultima?.longitude})})).json();
+    if (!j.ok) throw new Error(j.clave ? 'El enlace de guía no es correcto' : j.error);
+    if (!fin && vigia !== null){ mandada = Date.now(); $('guias').textContent = 'En directo. Deja esta pantalla encendida'; nos = {lat:ultima.latitude, lon:ultima.longitude, hace:0}; nosVista = Date.now(); pintarNos(); }
+  } catch(e){ if (vigia !== null) $('guias').textContent = /enlace/.test(e.message) ? e.message : 'Sin conexión, sigo intentándolo…'; }
+  finally { mandando = false; }
+}
+function parar(texto){
+  if (vigia !== null) navigator.geolocation.clearWatch(vigia);
+  vigia = null; ultima = null; encender(false);
+  $('vivo').checked = false; $('guia').classList.remove('si'); $('guiat').textContent = 'Compartir mi ubicación'; $('guias').textContent = texto || 'Las familias verán por dónde vais';
+}
+$('vivo').onchange = async () => {
+  toque();
+  if (!$('vivo').checked){ parar(); nos = null; pintarNos(); while (mandando) await espera(150); await mandar(true); nos = null; pintarNos(); return; }
+  if (receptorV < 3) await buscarnos();
+  if (receptorV < 3) return parar('Primero hay que actualizar el script de Drive');
+  if (!navigator.geolocation) return parar('Este móvil no da la ubicación');
+  $('guia').classList.add('si'); $('guiat').textContent = 'Compartiendo mi ubicación'; $('guias').textContent = 'Buscando dónde estás…'; encender(true);
+  let primera = true;
+  vigia = navigator.geolocation.watchPosition(g => { ultima = g.coords; if (primera){ primera = false; mandar(); } }, e => { if (e.code === 1) parar('Permite la ubicación en los ajustes del móvil'); else if (!ultima) $('guias').textContent = 'Buscando señal de GPS…'; }, {enableHighAccuracy:true, maximumAge:5000, timeout:30000});
+};
+setInterval(() => { if (vigia !== null && ultima && Date.now()-mandada > 14000) mandar(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ if (vigia !== null) encender(true); else if (document.body.dataset.p === 'mapa') buscarnos(); } });
+
 /* ---- receptor ---- */
 let items = [], enviando = false;
 let aTrozos = null;    // ¿el receptor admite vídeos grandes? null = aún no se sabe
 async function consultar(){
-  try { const j = await (await fetch(ENDPOINT)).json(); aTrozos = !!j.videos; } catch(e) {}
+  try { const j = await (await fetch(ENDPOINT)).json(); aTrozos = !!j.videos; leerNos(j); } catch(e) {}
   if (aTrozos !== null) $('limite').textContent = aTrozos ? 'De hasta 1 GB cada uno' : 'De hasta 35 MB cada uno';
   items.forEach(marcar); pintarEstado();
 }
@@ -603,7 +674,7 @@ async function enviar(){
 function salir(){ $('envio').close(); ir('inicio'); }
 $('eb').onclick = salir; $('enviar').onclick = enviar;
 addEventListener('beforeunload', e => { if (enviando){ e.preventDefault(); e.returnValue=''; } });
-history.replaceState(null,''); pintarVista('inicio'); pintarEstado();
+history.replaceState(null,'',location.pathname+location.search); pintarVista('inicio'); pintarEstado();
 let consulta = consultar();
 </script>
 </body>
